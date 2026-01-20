@@ -109,6 +109,17 @@
         "plain": "B"
       },
       "publishDate": "2026-01-18"
+    },
+    {
+      "id": "p11",
+      "title": "2026-01-20 quip",
+      "cipher": "CVTB WSESMKTID NHEXIS CYXWK WSTK T FTQA YN ITBU BY T UXQQXWSMB, NWTAD KSUUSIB? BVS FHS FHFSI.",
+      "solution": "WHAT LEGENDARY FIGURE WOULD LEAD A PACK OF RATS TO A SUCCULENT, FLAKY DESSERT? THE PIE PIPER.",
+      "hint": {
+        "cipher": "F",
+        "plain": "P"
+      },
+      "publishDate": "2026-01-18"
     }
   ]
 }
