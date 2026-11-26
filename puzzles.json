@@ -120,6 +120,17 @@
         "plain": "P"
       },
       "publishDate": "2026-01-18"
+    },
+    {
+      "id": "p12",
+      "title": "2026-02-01 quip",
+      "cipher": "QR RNNA FD S WTFKDX NL PDDAM RN ODXLDGR FB BDEENP GNWZQFDWR XDGQOD, KTR Q LQWSEEB FSMRDXDZ FTMRSXZ.",
+      "solution": "IT TOOK ME A NUMBER OF WEEKS TO PERFECT MY YELLOW CONDIMENT RECIPE, BUT I FINALLY MASTERED MUSTARD.",
+      "hint": {
+        "cipher": "R",
+        "plain": "T"
+      },
+      "publishDate": "2026-02-01"
     }
   ]
 }
