@@ -329,6 +329,34 @@
       renderFrequencyView(freq);
     }
 
+    // Render frequency view sorted by descending frequency
+    function renderFrequencyView(freq) {
+      freqViewEl.innerHTML = "";
+
+      // Get all letters that appear in the cipher text
+      const usedLetters = [];
+      alphabet.forEach(function(l) {
+        if (freq[l] > 0) {
+          usedLetters.push(l);
+        }
+      });
+
+      // Sort by descending frequency
+      const sortedFreqLetters = usedLetters.slice().sort(function (a, b) {
+        return freq[b] - freq[a];
+      });
+
+      // Create frequency display
+      sortedFreqLetters.forEach(function (letter) {
+        const div = document.createElement("div");
+        div.className = "freq-item";
+        div.innerHTML =
+          '<span class="freq-letter">' + letter + '</span>' +
+          '<span class="freq-count">' + freq[letter] + '</span>';
+        freqViewEl.appendChild(div);
+      });
+    }
+
     // Update all input boxes for a specific cipher letter
     function updateAllInputsForLetter(cipherLetter) {
       const inputs = letterBoxGridEl.querySelectorAll('input[data-cipher-letter="' + cipherLetter + '"]');
