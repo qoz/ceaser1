@@ -120,6 +120,9 @@
         "plain": ""
       },
       "publishDate": "2025-12-29"
+    },
+    {
+      "id": "p11",
       "title": "2026-01-18 quote",
       "cipher": "HAYZ LIANR REW CDWLG AP WXWYRNLKKO PSYCSYZ OAND SCWLK HANRETWHRWDY ELR: 'HAGIDWDA AXWD REW DLSYIAT.'",
       "solution": "SONG ABOUT THE DREAM OF EVENTUALLY FINDING YOUR IDEAL SOUTHWESTERN HAT: 'SOMBRERO OVER THE RAINBOW.'",
@@ -150,6 +153,28 @@
         "plain": "T"
       },
       "publishDate": "2026-02-01"
+    },
+    {
+      "id": "p16",
+      "title": "2026-12-26 quip",
+      "cipher": "VZBBQVRWY QWN EARWY RV UKL SQLN JLNKJUZG EAKW VQSNEARWY NGVN, R'J VKI RE'V YAKVEGI VZBNLRQL.",
+      "solution": "",
+      "hint": {
+        "cipher": "Y",
+        "plain": "G"
+      },
+      "publishDate": "2026-12-26"
+    },
+    {
+      "id": "p17",
+      "title": "2026-12-26 quote",
+      "cipher": "UET PHHKAT AEVKRUOLR JLVUW KR L ZVTLU PJJPVUGQKUW UP ALUAE GJ BKUE JTPJDT WPG ELCTQ'U RTTQ HPV 20 OKQGUTR. - IGDKGR RELVJT",
+      "solution": "",
+      "hint": {
+        "cipher": "",
+        "plain": ""
+      },
+      "publishDate": "2026-12-26"
     }
   ]
 }
