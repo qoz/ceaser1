@@ -317,3 +317,89 @@ button.big-btn.secondary {
   color: #fff;
   border-color: #2a6;
 }
+
+/* Add puzzle panel */
+[hidden] {
+  display: none !important;
+}
+
+#addPuzzleSection {
+  text-align: center;
+}
+
+.add-panel {
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #181818;
+  text-align: left;
+}
+
+.add-panel label {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.add-panel input[type="date"] {
+  display: block;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #222;
+  color: #f5f5f5;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.add-wide {
+  flex: 1 1 240px;
+}
+
+#addHintCipher, #addHintPlain {
+  width: 3rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.add-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#addImage {
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 8px;
+}
+
+#addText {
+  height: 220px;
+  font-family: Consolas, monospace;
+  font-size: 1.1rem;
+}
+
+#addMessage {
+  min-height: 20px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+#addMessage.err {
+  color: #ff8d8d;
+}
+
+.add-panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

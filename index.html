@@ -18,6 +18,55 @@
     <div id="hintInfo" class="label" style="margin-top:6px; text-align:center;"></div>
   </div>
 
+  <!-- Add a puzzle from the screen; shown only when puzzle_server.py runs the app -->
+  <div id="addPuzzleSection" class="section" hidden>
+    <button id="addPuzzleBtn" class="big-btn">Add puzzle</button>
+
+    <div id="addPuzzlePanel" class="add-panel" hidden>
+      <div class="add-row">
+        <label>Date <input id="addDate" type="date" /></label>
+        <label>Type
+          <select id="addKind">
+            <option value="quip">Quip</option>
+            <option value="quote">Quote</option>
+          </select>
+        </label>
+        <label>Time to switch windows
+          <select id="addDelay">
+            <option value="0">None</option>
+            <option value="3" selected>3 seconds</option>
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="addIntro">Click Begin, then bring the puzzle into view. When the screen freezes, drag around
+        the puzzle and its clue. Esc cancels.</div>
+
+      <div id="addReview" hidden>
+        <div class="add-compare">
+          <img id="addImage" alt="Captured puzzle" />
+          <label>Puzzle text (correct any mistakes)
+            <textarea id="addText" spellcheck="false"></textarea>
+          </label>
+        </div>
+        <div class="add-row">
+          <label>Hint: letter <input id="addHintCipher" type="text" maxlength="1" /></label>
+          <label>equals <input id="addHintPlain" type="text" maxlength="1" /></label>
+          <label class="add-wide">Solution (optional) <input id="addSolution" type="text" /></label>
+        </div>
+      </div>
+
+      <div id="addMessage" role="status"></div>
+      <div class="controls">
+        <button id="addSaveBtn" class="big-btn" hidden>Save</button>
+        <button id="addBeginBtn" class="big-btn">Begin</button>
+        <button id="addCloseBtn" class="big-btn secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Manual entry -->
   <div class="section">
     <div class="label">Or enter encrypted message manually:</div>
@@ -651,6 +700,8 @@
               }
             } catch (err) {
               console.log("Error parsing puzzles.json:", err);
+              messageEl.textContent = "puzzles.json has a mistake in it, so no puzzles were loaded: " + err.message;
+              messageEl.className = "err";
             }
           } else {
             console.log("Failed to load puzzles.json, status:", xhr.status);
@@ -660,11 +711,149 @@
       xhr.send();
     }
 
+    // ----- Add a puzzle from the screen (needs puzzle_server.py) -----
+    const addEl = function (id) { return document.getElementById("add" + id); };
+    let addDraft = null;
+
+    function setAddMessage(text, isError) {
+      addEl("Message").textContent = text;
+      addEl("Message").className = isError ? "err" : "";
+    }
+
+    function setAddBusy(busy) {
+      addEl("PuzzlePanel").querySelectorAll("button, input, select, textarea").forEach(function (el) {
+        el.disabled = busy;
+      });
+    }
+
+    // Shows the start of the panel, or the review of a capture
+    function showAddReview(capture) {
+      addDraft = capture ? capture.draft : null;
+      addEl("Review").hidden = !capture;
+      addEl("SaveBtn").hidden = !capture;
+      addEl("Intro").hidden = !!capture;
+      addEl("BeginBtn").textContent = capture ? "Capture again" : "Begin";
+      addEl("BeginBtn").classList.toggle("secondary", !!capture);
+      if (capture) {
+        addEl("Image").src = capture.image;
+        addEl("Text").value = capture.text;
+        addEl("HintCipher").value = capture.hint.cipher;
+        addEl("HintPlain").value = capture.hint.plain;
+        addEl("Solution").value = "";
+      } else {
+        addEl("Image").removeAttribute("src");
+      }
+    }
+
+    async function postToServer(action, data) {
+      let response;
+      try {
+        response = await fetch("/api/" + action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+      } catch (err) {
+        throw new Error("Crypto Puzzles is not running. Start it again from its shortcut.");
+      }
+      const result = await response.json();
+      if (!response.ok && !result.exists) {
+        throw new Error(result.error);
+      }
+      return result;
+    }
+
+    addEl("PuzzleBtn").addEventListener("click", function () {
+      const now = new Date();
+      const pad = function (n) { return String(n).padStart(2, "0"); };
+      addEl("Date").value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      showAddReview(null);
+      setAddMessage("");
+      addEl("PuzzleBtn").hidden = true;
+      addEl("PuzzlePanel").hidden = false;
+    });
+
+    function closeAddPanel() {
+      showAddReview(null);
+      addEl("PuzzlePanel").hidden = true;
+      addEl("PuzzleBtn").hidden = false;
+    }
+    addEl("CloseBtn").addEventListener("click", closeAddPanel);
+
+    addEl("BeginBtn").addEventListener("click", async function () {
+      const delay = parseInt(addEl("Delay").value, 10);
+      setAddBusy(true);
+      setAddMessage(delay
+        ? "Bring the puzzle into view. The screen freezes in " + delay + " seconds; then drag around the puzzle."
+        : "Drag around the puzzle.");
+      try {
+        const capture = await postToServer("capture", { delay: delay });
+        if (capture.canceled) {
+          setAddMessage("Capture canceled.");
+        } else {
+          showAddReview(capture);
+          setAddMessage(capture.problem
+            ? capture.problem + " You can type the text yourself."
+            : "Compare the text with the image, then save.", !!capture.problem);
+        }
+      } catch (err) {
+        setAddMessage(err.message, true);
+      }
+      setAddBusy(false);
+    });
+
+    addEl("SaveBtn").addEventListener("click", async function () {
+      const form = {
+        draft: addDraft,
+        date: addEl("Date").value,
+        kind: addEl("Kind").value,
+        text: addEl("Text").value,
+        hintCipher: addEl("HintCipher").value,
+        hintPlain: addEl("HintPlain").value,
+        solution: addEl("Solution").value
+      };
+      setAddBusy(true);
+      setAddMessage("Saving...");
+      try {
+        let result = await postToServer("save", form);
+        if (result.exists) {
+          if (!confirm(result.error + "\n\nReplace it?")) {
+            setAddMessage("Not saved.");
+            setAddBusy(false);
+            return;
+          }
+          form.replace = true;
+          result = await postToServer("save", form);
+        }
+        const response = await fetch("puzzles.json");
+        applyPuzzleData(await response.json());
+        const index = puzzles.findIndex(function (p) { return p.id === result.puzzle.id; });
+        puzzleSelect.value = String(index);
+        loadPuzzleIntoGame(puzzles[index]);
+        closeAddPanel();
+      } catch (err) {
+        setAddMessage(err.message, true);
+      }
+      setAddBusy(false);
+    });
+
+    // A hosted copy has no puzzle_server.py, so the button stays hidden there
+    async function showAddPuzzleIfAvailable() {
+      try {
+        const response = await fetch("/api/status");
+        const status = await response.json();
+        addEl("PuzzleSection").hidden = status.app !== "crypto-puzzles";
+      } catch (err) {
+        // Not running on this computer
+      }
+    }
+
     // Initial render
     renderLetterBoxGrid();
     decodeText();
     renderAvailableLetters();
     autoLoadPuzzlesFromServer();
+    showAddPuzzleIfAvailable();
   </script>
 </body>
 </html>

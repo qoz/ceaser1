@@ -31,11 +31,27 @@ A small browser-based Caesar cipher / substitution puzzle game.
   - "Large Print" makes main text larger (1.6em) and UI moderately larger (1.2em).
   - "Extra Letter Spacing" adds spacing around all relevant text.
 
+## Adding puzzles from the screen (Windows)
+
+Double-click `Crypto Puzzles.cmd`. It runs the app on this computer and opens it in your browser; close its
+window to stop it. An **Add puzzle** button appears, which a hosted copy of the app does not show.
+
+1. Choose the date and type, then click **Begin** and bring the puzzle into view.
+2. When the screen freezes, drag around the puzzle and its clue. Esc cancels.
+3. Compare the text with the image, correct it, and add the solution if you have it.
+4. **Save** writes `puzzles/DATE TYPE.png` and `.txt`, adds the puzzle to `puzzles.json` and opens it.
+   Nothing is committed or pushed.
+
+This uses the Screen Capture and Windows OCR apps; their paths are at the top of `puzzle_server.py`.
+Tests: `python -m unittest discover tests`
+
 ## Files
 
 - `index.html` — main HTML + JavaScript game logic.
 - `style.css` — styling for layout, buttons, and text.
 - `puzzles.json` — optional JSON file containing puzzles.
+- `puzzle_server.py`, `Crypto Puzzles.cmd` — run the app locally with the Add puzzle button.
+- `puzzles/` — images and text of captured puzzles.
 - `README.md` — this documentation.
 
 ## Running Locally
